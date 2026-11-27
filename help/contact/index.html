@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, minimum-scale=1.0"
+    />
+    <title>Contáctanos - Valcoa+</title>
+    <meta
+      name="description"
+      content="Centro de contacto de Valcoa+: solicita cotización de servicios, radica una PQRS o envía una consulta general."
+    />
+    <meta
+      name="robots"
+      content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+    />
+    <link rel="icon" type="image/png" href="../../img/favicon.png?v=4" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../style.css" />
+    <script src="../../script.js" defer></script>
+  </head>
+  <body class="subpage--white">
+    <header class="site-header">
+      <div class="logo">
+        <a href="../../" aria-label="Ir al inicio de Valcoa+">
+          <img
+            src="../../img/header_valcoa_plus.png"
+            alt="Valcoa+ — La evolución en integridad de sistemas"
+            width="1080"
+            height="357"
+          />
+        </a>
+      </div>
+
+      <nav id="primary-navigation" aria-label="Navegación principal">
+        <ul class="site-nav-list">
+          <li>
+            <a href="../../#inicio" class="menu-item">Inicio</a>
+          </li>
+          <li>
+            <a href="../../#servicio" class="menu-item">Servicios</a>
+          </li>
+          <li>
+            <a href="../../#industrias" class="menu-item">Industrias</a>
+          </li>
+          <li class="nav-item-has-submenu">
+            <div class="nav-dropdown-trigger-wrap">
+              <a href="../../#metodo" class="menu-item">Método Valcoa+</a>
+              <button
+                type="button"
+                class="nav-submenu-toggle"
+                aria-label="Más opciones sobre Valcoa+"
+                aria-expanded="false"
+                aria-controls="submenu-valcoa"
+              >
+                <span class="nav-chevron" aria-hidden="true"></span>
+              </button>
+            </div>
+            <ul class="nav-submenu" id="submenu-valcoa">
+              <li>
+                <a href="../../#metodo" class="nav-submenu-link">
+                  <span class="nav-submenu-title">El método</span>
+                  <span class="nav-submenu-desc">Las 4 etapas de trabajo</span>
+                </a>
+              </li>
+              <li>
+                <a href="../../about-us/" class="nav-submenu-link">
+                  <span class="nav-submenu-title">Sobre Valcoa+</span>
+                  <span class="nav-submenu-desc">Origen, identidad y propósito</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a href="../../#recursos" class="menu-item">Recursos</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Abrir menú de navegación"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+        >
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="cta-header">
+          <a href="../../#contacto" class="btn-diagnostico"
+            >Solicitar Diagnóstico</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="help-contact-main" data-active-intent="quote">
+      <div class="faq-nebula" aria-hidden="true">
+        <span class="nebula nebula--cyan"></span>
+        <span class="nebula nebula--teal"></span>
+        <span class="nebula nebula--lime"></span>
+      </div>
+
+      <div class="faq-shell">
+        <nav class="page-breadcrumb" aria-label="Ruta de navegación">
+          <ol class="breadcrumb-list">
+            <li><a href="../../">Inicio</a></li>
+            <li><span class="breadcrumb-parent">Ayuda</span></li>
+            <li aria-current="page">Contáctanos</li>
+          </ol>
+        </nav>
+
+        <header class="faq-hero" aria-labelledby="help-contact-title">
+          <h1 id="help-contact-title">Contáctanos</h1>
+          <p>
+            Elige el motivo de tu mensaje para dirigirlo al equipo adecuado:
+            cotización de servicios, PQRS o consultas generales.
+          </p>
+        </header>
+
+        <div class="help-contact-layout">
+          <aside class="help-contact-aside">
+            <div
+              class="intent-list"
+              role="radiogroup"
+              aria-label="Motivo de contacto"
+            >
+              <button
+                type="button"
+                role="radio"
+                class="intent-card"
+                data-intent="quote"
+                aria-checked="true"
+                tabindex="0"
+              >
+                <span class="intent-num" aria-hidden="true">01</span>
+                <span class="intent-body">
+                  <span class="intent-title">Cotizar un servicio</span>
+                  <span class="intent-desc">
+                    Diseño de sistemas, validación, auditorías o diagnóstico
+                    inicial.
+                  </span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="radio"
+                class="intent-card"
+                data-intent="pqrs"
+                aria-checked="false"
+                tabindex="-1"
+              >
+                <span class="intent-num" aria-hidden="true">02</span>
+                <span class="intent-body">
+                  <span class="intent-title">PQRS</span>
+                  <span class="intent-desc">
+                    Petición, queja, reclamo o solicitud formal con código de
+                    radicado.
+                  </span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="radio"
+                class="intent-card"
+                data-intent="general"
+                aria-checked="false"
+                tabindex="-1"
+              >
+                <span class="intent-num" aria-hidden="true">03</span>
+                <span class="intent-body">
+                  <span class="intent-title">Consulta general</span>
+                  <span class="intent-desc">
+                    Dudas administrativas, alianzas o seguimiento de procesos.
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <div class="help-contact-meta">
+              <div class="help-contact-direct">
+                <span class="help-contact-meta-label">Correo directo</span>
+                <a href="mailto:contacto@valcoa.com">contacto@valcoa.com</a>
+              </div>
+
+              <div class="faq-aside-help">
+                <p>¿Tienes una duda frecuente?</p>
+                <a href="../faq/">
+                  Ver preguntas frecuentes <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+
+              <p class="contact-confidentiality">
+                Toda la información compartida se gestiona bajo reserva técnica
+                y criterios estrictos de confidencialidad.
+              </p>
+            </div>
+          </aside>
+
+          <div class="contact-form-shell help-contact-form-shell">
+            <div class="contact-progress-track" aria-hidden="true">
+              <span class="contact-progress-fill"></span>
+            </div>
+
+            <div class="help-form-head">
+              <h2 id="hc-form-heading">Cotizar un servicio</h2>
+              <p id="hc-form-sub">
+                Cuéntanos el alcance y sector de tu operación para preparar una
+                orientación clara.
+              </p>
+            </div>
+
+            <form
+              class="contact-form"
+              id="help-contact-form"
+              aria-labelledby="hc-form-heading"
+              novalidate
+            >
+              <p class="form-required-note">
+                Los campos marcados con
+                <span class="required-mark" aria-hidden="true">*</span> son
+                obligatorios.
+              </p>
+
+              <div class="contact-form-row">
+                <div class="contact-field">
+                  <label for="hc-name"
+                    >Nombre completo
+                    <span class="required-mark" aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="hc-name"
+                    name="name"
+                    autocomplete="name"
+                    placeholder="Ej. Carolina Mendoza"
+                    aria-describedby="error-hc-name"
+                    required
+                  />
+                  <span
+                    class="contact-field-error"
+                    id="error-hc-name"
+                    aria-live="polite"
+                  ></span>
+                </div>
+
+                <div class="contact-field">
+                  <label for="hc-email"
+                    >Correo electrónico
+                    <span class="required-mark" aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="email"
+                    id="hc-email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="nombre@organizacion.com"
+                    aria-describedby="error-hc-email"
+                    required
+                  />
+                  <span
+                    class="contact-field-error"
+                    id="error-hc-email"
+                    aria-live="polite"
+                  ></span>
+                </div>
+              </div>
+
+              <div class="contact-form-row">
+                <div class="contact-field hc-org-field" id="hc-field-org">
+                  <label for="hc-org"
+                    >Organización / Entidad
+                    <span class="required-mark" aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="hc-org"
+                    name="organization"
+                    autocomplete="organization"
+                    placeholder="Nombre de tu empresa o entidad"
+                    aria-describedby="error-hc-org"
+                    required
+                  />
+                  <span
+                    class="contact-field-error"
+                    id="error-hc-org"
+                    aria-live="polite"
+                  ></span>
+                </div>
+
+                <div class="contact-field" id="hc-field-sector">
+                  <label for="hc-sector"
+                    >Sector
+                    <span class="required-mark" aria-hidden="true">*</span></label
+                  >
+                  <select
+                    id="hc-sector"
+                    name="sector"
+                    aria-describedby="error-hc-sector"
+                    required
+                  >
+                    <option value="">Seleccionar sector</option>
+                    <option value="Laboratorios de Ensayo y Control de Calidad">
+                      Laboratorios de Ensayo y Control de Calidad
+                    </option>
+                    <option value="Industria Alimentaria">
+                      Industria Alimentaria
+                    </option>
+                    <option value="Industria Farmacéutica y Cosmética">
+                      Industria Farmacéutica y Cosmética
+                    </option>
+                    <option value="Otro entorno regulado">
+                      Otro entorno regulado
+                    </option>
+                  </select>
+                  <span
+                    class="contact-field-error"
+                    id="error-hc-sector"
+                    aria-live="polite"
+                  ></span>
+                </div>
+
+                <div class="contact-field" id="hc-field-pqrs-type" hidden>
+                  <label for="hc-pqrs-type"
+                    >Tipo de PQRS
+                    <span class="required-mark" aria-hidden="true">*</span></label
+                  >
+                  <select
+                    id="hc-pqrs-type"
+                    name="pqrsType"
+                    aria-describedby="error-hc-pqrs-type"
+                    disabled
+                  >
+                    <option value="">Seleccionar tipo</option>
+                    <option value="Petición">Petición</option>
+                    <option value="Queja">Queja</option>
+                    <option value="Reclamo">Reclamo</option>
+                    <option value="Solicitud">Solicitud</option>
+                  </select>
+                  <span
+                    class="contact-field-error"
+                    id="error-hc-pqrs-type"
+                    aria-live="polite"
+                  ></span>
+                </div>
+              </div>
+
+              <div class="contact-field" id="hc-field-service">
+                <label for="hc-service"
+                  >Servicio de interés
+                  <span class="required-mark" aria-hidden="true">*</span></label
+                >
+                <select
+                  id="hc-service"
+                  name="service"
+                  aria-describedby="error-hc-service"
+                  required
+                >
+                  <option value="">Seleccionar servicio</option>
+                  <option value="Diseño de sistema computarizado">
+                    Diseño de sistema computarizado
+                  </option>
+                  <option value="Validación de sistemas computarizados (CSV)">
+                    Validación de sistemas computarizados (CSV)
+                  </option>
+                  <option value="Auditoría o remediación regulatoria">
+                    Auditoría o remediación regulatoria
+                  </option>
+                  <option value="Diagnóstico inicial">
+                    Diagnóstico inicial
+                  </option>
+                </select>
+                <span
+                  class="contact-field-error"
+                  id="error-hc-service"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <div class="contact-field" id="hc-field-subject" hidden>
+                <label for="hc-subject"
+                  >Asunto
+                  <span class="required-mark" aria-hidden="true">*</span></label
+                >
+                <input
+                  type="text"
+                  id="hc-subject"
+                  name="subject"
+                  placeholder="Resume brevemente el asunto"
+                  aria-describedby="error-hc-subject"
+                  disabled
+                />
+                <span
+                  class="contact-field-error"
+                  id="error-hc-subject"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <div class="contact-field">
+                <label for="hc-message"
+                  ><span id="hc-message-label">Detalle de tu solicitud</span>
+                  <span class="required-mark" aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="hc-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Indica el alcance, sistema o requerimiento que deseas cotizar..."
+                  aria-describedby="error-hc-message"
+                  required
+                ></textarea>
+                <span
+                  class="contact-field-error"
+                  id="error-hc-message"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <div class="contact-field contact-consent">
+                <div class="consent-row">
+                  <input
+                    type="checkbox"
+                    id="hc-consent"
+                    name="consent"
+                    class="consent-checkbox"
+                    aria-describedby="error-hc-consent"
+                    required
+                  />
+                  <label for="hc-consent" class="consent-label">
+                    He leído y acepto la
+                    <a
+                      href="../../legal/privacy/"
+                      class="consent-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Política de privacidad</a
+                    >
+                    y la
+                    <a
+                      href="../../legal/confidentiality/"
+                      class="consent-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Política de confidencialidad</a
+                    >
+                    de Valcoa+.
+                    <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                </div>
+                <span
+                  class="contact-field-error"
+                  id="error-hc-consent"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <div class="contact-form-footer">
+                <div class="contact-form-actions">
+                  <button
+                    type="submit"
+                    class="contact-submit"
+                    id="hc-submit"
+                    disabled
+                  >
+                    Enviar cotización <span aria-hidden="true">&rarr;</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="contact-clear"
+                    id="hc-clear"
+                    disabled
+                  >
+                    Limpiar
+                  </button>
+                </div>
+                <p
+                  class="contact-feedback"
+                  id="hc-feedback"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-mist" aria-hidden="true">
+        <span class="footer-mist-flow"></span>
+      </div>
+
+      <div class="footer-inner">
+        <div class="footer-hero-brand">
+          <a
+            href="../../"
+            class="footer-logo"
+            aria-label="Volver al inicio de Valcoa+"
+          >
+            <img
+              src="../../img/header_valcoa_plus.png"
+              alt="Valcoa+ — La evolución en integridad de sistemas"
+              width="1080"
+              height="357"
+              loading="lazy"
+            />
+          </a>
+        </div>
+
+        <div class="footer-columns">
+          <nav class="footer-col" aria-labelledby="footer-col-nosotros">
+            <h3 id="footer-col-nosotros">Nosotros</h3>
+            <ul>
+              <li><a href="../../#inicio">Inicio</a></li>
+              <li><a href="../../#servicio">Servicios</a></li>
+              <li><a href="../../#industrias">Industrias</a></li>
+              <li><a href="../../#metodo">Método Valcoa+</a></li>
+              <li><a href="../../#recursos">Recursos</a></li>
+              <li><a href="../../about-us/">Sobre Valcoa+</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="footer-col-ayuda">
+            <h3 id="footer-col-ayuda">¿Necesitas ayuda?</h3>
+            <ul>
+              <li>
+                <a href="../faq/">Preguntas frecuentes</a>
+              </li>
+              <li><a href="./" aria-current="page">Contáctanos</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="footer-col-utiles">
+            <h3 id="footer-col-utiles">Enlaces útiles</h3>
+            <ul>
+              <li>
+                <a href="../../legal/privacy/">Política de privacidad</a>
+              </li>
+              <li>
+                <a href="../../legal/confidentiality/"
+                  >Política de confidencialidad</a
+                >
+              </li>
+              <li>
+                <a href="../../legal/terms/">Términos de uso</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="footer-col" aria-labelledby="footer-col-siguenos">
+            <h3 id="footer-col-siguenos">Síguenos</h3>
+            <div class="footer-social">
+              <a
+                href="#"
+                class="footer-social-link footer-placeholder-link"
+                aria-label="Instagram de Valcoa+ (próximamente)"
+                aria-disabled="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <circle
+                    cx="17.4"
+                    cy="6.6"
+                    r="1"
+                    fill="currentColor"
+                    stroke="none"
+                  ></circle>
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="footer-social-link footer-placeholder-link"
+                aria-label="LinkedIn de Valcoa+ (próximamente)"
+                aria-disabled="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                  ></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            &copy; <span id="footer-year">2026</span> Valcoa+. Todos los
+            derechos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

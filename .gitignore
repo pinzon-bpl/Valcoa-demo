@@ -1,0 +1,11 @@
+# Herramientas internas y editor
+.agents/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Imágenes de respaldo sin uso en el sitio web (se conservan solo en local)
+img/hero/
+img/header_valcoa_plus.jpg
+img/industries/industry-cosmetics.jpeg
+img/industries/industry-pharma.jpeg

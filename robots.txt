@@ -1,0 +1,3 @@
+# Archivo temporal para la fase de demo (retirar al publicar en el dominio oficial)
+User-agent: *
+Disallow: /
