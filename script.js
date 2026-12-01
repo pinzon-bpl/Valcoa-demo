@@ -1347,10 +1347,7 @@ function initContactSection() {
     });
 
     const restoreSubmitButton = () => {
-      const arrowSpan = document.createElement("span");
-      arrowSpan.setAttribute("aria-hidden", "true");
-      arrowSpan.textContent = "\u2192";
-      submitBtn.replaceChildren(`${submitIdleLabel} `, arrowSpan);
+      submitBtn.textContent = submitIdleLabel;
     };
 
     form.addEventListener("submit", async (event) => {
@@ -1840,11 +1837,7 @@ function initHelpContactPage() {
   };
 
   const renderSubmitButtonLabel = () => {
-    const label = INTENT_CONFIG[currentIntent].submitLabel;
-    const arrowSpan = document.createElement("span");
-    arrowSpan.setAttribute("aria-hidden", "true");
-    arrowSpan.textContent = "\u2192";
-    submitBtn.replaceChildren(`${label} `, arrowSpan);
+    submitBtn.textContent = INTENT_CONFIG[currentIntent].submitLabel;
   };
 
   const syncFormState = () => {
