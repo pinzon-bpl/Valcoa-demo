@@ -366,6 +366,26 @@ if (serviceSection && "IntersectionObserver" in window) {
   serviceSection?.classList.add("is-visible");
 }
 
+if (serviceSection) {
+  serviceSection.querySelectorAll(".service-panel").forEach((panel) => {
+    const cta = panel.querySelector(".service-card-cta");
+    if (!cta) return;
+
+    panel.addEventListener("click", (event) => {
+      if (event.target.closest("a, button")) return;
+      if (window.getSelection()?.toString()) return;
+      window.location.href = cta.href;
+    });
+
+    panel.addEventListener("keydown", (event) => {
+      if (event.target !== panel) return;
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      window.location.href = cta.href;
+    });
+  });
+}
+
 function initIndustriesSection() {
   try {
     const industriesSection = document.querySelector(".industries-section");
@@ -1059,6 +1079,7 @@ function initContactSection() {
     const emailInput = form?.querySelector("#contact-email");
     const companyInput = form?.querySelector("#contact-company");
     const sectorSelect = form?.querySelector("#contact-sector");
+    const serviceSelect = form?.querySelector("#contact-service");
     const messageInput = form?.querySelector("#contact-message");
     const consentInput = form?.querySelector("#contact-consent");
     const submitBtn = form?.querySelector("#contact-submit");
@@ -1069,6 +1090,7 @@ function initContactSection() {
     const emailError = form?.querySelector("#error-contact-email");
     const companyError = form?.querySelector("#error-contact-company");
     const sectorError = form?.querySelector("#error-contact-sector");
+    const serviceError = form?.querySelector("#error-contact-service");
     const messageError = form?.querySelector("#error-contact-message");
     const consentError = form?.querySelector("#error-contact-consent");
 
@@ -1108,11 +1130,16 @@ function initContactSection() {
       return;
     }
 
+    const hasServiceField = Boolean(serviceSelect && serviceError);
+    const submitIdleLabel =
+      submitBtn.firstChild?.textContent?.trim() || "Enviar solicitud";
+
     const validateContactFields = ({
       name,
       email,
       company,
       sector,
+      service,
       message,
       consent,
     }) => {
@@ -1124,6 +1151,11 @@ function initContactSection() {
         message: "",
         consent: "",
       };
+      if (hasServiceField) {
+        errors.service = service
+          ? ""
+          : "Selecciona el servicio o alcance de interés.";
+      }
       if (name.trim().length < 2) {
         errors.name = "Ingresa tu nombre completo.";
       }
@@ -1157,6 +1189,9 @@ function initContactSection() {
       email: { input: emailInput, errorEl: emailError },
       company: { input: companyInput, errorEl: companyError },
       sector: { input: sectorSelect, errorEl: sectorError },
+      ...(hasServiceField
+        ? { service: { input: serviceSelect, errorEl: serviceError } }
+        : {}),
       message: { input: messageInput, errorEl: messageError },
       consent: { input: consentInput, errorEl: consentError },
     };
@@ -1176,6 +1211,7 @@ function initContactSection() {
       email: emailInput.value,
       company: companyInput.value,
       sector: sectorSelect.value,
+      ...(hasServiceField ? { service: serviceSelect.value } : {}),
       message: messageInput.value,
       consent: consentInput.checked,
     });
@@ -1190,7 +1226,7 @@ function initContactSection() {
       const hasAnyValue = keys.some((key) =>
         typeof payload[key] === "boolean"
           ? payload[key]
-          : payload[key].trim().length > 0,
+          : String(payload[key] ?? "").trim().length > 0,
       );
 
       contactSection.style.setProperty(
@@ -1200,6 +1236,42 @@ function initContactSection() {
       submitBtn.disabled = isSubmitting || validCount < keys.length;
       clearBtn.disabled = isSubmitting || !hasAnyValue;
     };
+
+    const prefillServiceRequest = (rawService) => {
+      const normalizedService = rawService.trim();
+      if (!normalizedService) return;
+
+      if (hasServiceField) {
+        const hasOption = [...serviceSelect.options].some(
+          (opt) => opt.value === normalizedService,
+        );
+        if (hasOption) {
+          serviceSelect.value = normalizedService;
+          setFieldError("service", "");
+        }
+      }
+
+      if (
+        !messageInput.value.trim() ||
+        messageInput.dataset.prefilled === "true"
+      ) {
+        const prefix = hasServiceField
+          ? "Hola, me gustaría recibir una cotización para:"
+          : "Hola, me interesa recibir orientación sobre:";
+        messageInput.value = `${prefix} ${normalizedService}.`;
+        messageInput.dataset.prefilled = "true";
+        setFieldError("message", "");
+      }
+
+      syncFormState();
+    };
+
+    document.addEventListener("valcoa:prefill-service", (event) => {
+      const requestedService = event.detail?.service;
+      if (typeof requestedService === "string") {
+        prefillServiceRequest(requestedService);
+      }
+    });
 
     const diagnosticCta = document.querySelector(".diagnostic-cta");
     if (diagnosticCta) {
@@ -1278,7 +1350,7 @@ function initContactSection() {
       const arrowSpan = document.createElement("span");
       arrowSpan.setAttribute("aria-hidden", "true");
       arrowSpan.textContent = "\u2192";
-      submitBtn.replaceChildren("Enviar solicitud ", arrowSpan);
+      submitBtn.replaceChildren(`${submitIdleLabel} `, arrowSpan);
     };
 
     form.addEventListener("submit", async (event) => {
@@ -1310,6 +1382,7 @@ function initContactSection() {
           email: payload.email.trim(),
           company: payload.company.trim(),
           sector: payload.sector,
+          ...(hasServiceField ? { service: payload.service } : {}),
           message: payload.message.trim(),
           consent: payload.consent,
         });
@@ -1330,6 +1403,18 @@ function initContactSection() {
         syncFormState();
       }
     });
+
+    const serviceParam = new URLSearchParams(window.location.search).get(
+      "service",
+    );
+    if (serviceParam) {
+      prefillServiceRequest(serviceParam);
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.hash,
+      );
+    }
 
     syncFormState();
   } catch {
@@ -1514,6 +1599,8 @@ function initHelpContactPage() {
   const intentCards = [...helpMain.querySelectorAll(".intent-card")];
   const headingEl = helpMain.querySelector("#hc-form-heading");
   const subEl = helpMain.querySelector("#hc-form-sub");
+  const emailLabelEl = helpMain.querySelector("#hc-email-label");
+  const orgLabelEl = helpMain.querySelector("#hc-org-label");
   const messageLabelEl = helpMain.querySelector("#hc-message-label");
 
   const nameInput = form.querySelector("#hc-name");
@@ -1584,11 +1671,15 @@ function initHelpContactPage() {
   const INTENT_CONFIG = {
     quote: {
       heading: "Cotizar un servicio",
-      sub: "Cuéntanos el alcance y sector de tu operación para preparar una orientación clara.",
-      messageLabel: "Detalle de tu solicitud",
+      sub: "Elige el alcance que necesitas o cuéntanos tu contexto. En menos de 24 horas hábiles recibirás una orientación técnica clara y una propuesta proporcional al riesgo de tu operación.",
+      emailLabel: "Correo corporativo",
+      emailPlaceholder: "nombre@empresa.com",
+      orgLabel: "Organización / Laboratorio",
+      orgPlaceholder: "Nombre de tu empresa",
+      messageLabel: "Cuéntanos sobre tu sistema o proyecto",
       messagePlaceholder:
-        "Indica el alcance, sistema o requerimiento que deseas cotizar...",
-      submitLabel: "Enviar cotización",
+        "Indica cantidad aproximada de hojas o plataformas, etapa actual y si tienes alguna auditoría próxima...",
+      submitLabel: "Solicitar cotización",
       activeFields: [
         "name",
         "email",
@@ -1602,6 +1693,10 @@ function initHelpContactPage() {
     pqrs: {
       heading: "Radicar PQRS",
       sub: "Registra tu petición, queja, reclamo o solicitud formal y obtén un código de seguimiento.",
+      emailLabel: "Correo electrónico",
+      emailPlaceholder: "nombre@organizacion.com",
+      orgLabel: "Organización / Entidad",
+      orgPlaceholder: "Nombre de tu empresa o entidad",
       messageLabel: "Descripción de la PQRS",
       messagePlaceholder:
         "Describe los hechos, fechas de referencia o el detalle de tu solicitud formal...",
@@ -1619,6 +1714,10 @@ function initHelpContactPage() {
     general: {
       heading: "Consulta general",
       sub: "Escríbenos sobre dudas administrativas, alianzas o seguimiento de procesos.",
+      emailLabel: "Correo electrónico",
+      emailPlaceholder: "nombre@organizacion.com",
+      orgLabel: "Organización / Entidad",
+      orgPlaceholder: "Nombre de tu empresa o entidad",
       messageLabel: "Mensaje",
       messagePlaceholder:
         "Cuéntanos brevemente en qué podemos orientarte...",
@@ -1714,7 +1813,7 @@ function initHelpContactPage() {
       errors.sector = "Selecciona un sector.";
     }
     if (activeFields.includes("service") && !payload.service) {
-      errors.service = "Selecciona el servicio de interés.";
+      errors.service = "Selecciona el servicio o alcance de interés.";
     }
     if (activeFields.includes("pqrsType") && !payload.pqrsType) {
       errors.pqrsType = "Selecciona el tipo de PQRS.";
@@ -1782,6 +1881,10 @@ function initHelpContactPage() {
 
     headingEl.textContent = config.heading;
     subEl.textContent = config.sub;
+    if (emailLabelEl) emailLabelEl.textContent = config.emailLabel;
+    emailInput.placeholder = config.emailPlaceholder;
+    if (orgLabelEl) orgLabelEl.textContent = config.orgLabel;
+    orgInput.placeholder = config.orgPlaceholder;
     messageLabelEl.textContent = config.messageLabel;
     messageInput.placeholder = config.messagePlaceholder;
 
@@ -1936,7 +2039,7 @@ function initHelpContactPage() {
         feedback.textContent = `Tu PQRS ha sido radicada bajo el código ${code}. Te responderemos conforme a los tiempos de atención.`;
       } else if (submissionIntent === "quote") {
         feedback.textContent =
-          "Solicitud de cotización registrada. Te responderemos con una orientación inicial en menos de 24 horas hábiles.";
+          "Solicitud registrada. Te responderemos en menos de 24 horas hábiles.";
       } else {
         feedback.textContent =
           "Consulta registrada. Nuestro equipo te responderá muy pronto.";
@@ -2063,3 +2166,132 @@ function initAboutPage() {
 }
 
 initAboutPage();
+
+function initServicesPage() {
+  const servicesMain = document.querySelector(".services-page-main");
+  if (!servicesMain) return;
+
+  const rail = servicesMain.querySelector('.services-rail[role="tablist"]');
+  const tabs = [...servicesMain.querySelectorAll('.srv-rail-card[role="tab"]')];
+  const dossierShell = servicesMain.querySelector(".services-dossier-shell");
+  const dossiers = [
+    ...servicesMain.querySelectorAll('.services-dossier[role="tabpanel"]'),
+  ];
+
+  const horizontalRailQuery = window.matchMedia(
+    "(max-width: 900px) and (min-width: 601px)",
+  );
+
+  const syncRailOrientation = () => {
+    if (!rail) return;
+    rail.setAttribute(
+      "aria-orientation",
+      horizontalRailQuery.matches ? "horizontal" : "vertical",
+    );
+  };
+
+  syncRailOrientation();
+  horizontalRailQuery.addEventListener("change", syncRailOrientation);
+
+  const activateService = (
+    serviceKey,
+    { focus = false, scrollToTop = false } = {},
+  ) => {
+    const nextTab = tabs.find((tab) => tab.dataset.service === serviceKey);
+    if (!nextTab) return;
+
+    servicesMain.dataset.activeService = serviceKey;
+
+    tabs.forEach((tab) => {
+      const isSelected = tab === nextTab;
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+    });
+
+    dossiers.forEach((dossier) => {
+      const isTarget = dossier.dataset.service === serviceKey;
+      dossier.classList.toggle("is-active", isTarget);
+      dossier.setAttribute("aria-hidden", String(!isTarget));
+      dossier.inert = !isTarget;
+    });
+
+    if (
+      scrollToTop &&
+      dossierShell &&
+      dossierShell.getBoundingClientRect().top < 100
+    ) {
+      dossierShell.scrollIntoView({
+        behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+        block: "start",
+      });
+    }
+
+    if (focus) nextTab.focus({ preventScroll: scrollToTop });
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const serviceKey = tab.dataset.service;
+      if (serviceKey) activateService(serviceKey, { scrollToTop: true });
+    });
+  });
+
+  if (rail && tabs.length) {
+    rail.addEventListener("keydown", (event) => {
+      const currentIndex = tabs.indexOf(document.activeElement);
+      if (currentIndex === -1) return;
+
+      let nextIndex = -1;
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+        nextIndex = (currentIndex + 1) % tabs.length;
+      } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+        nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabs.length - 1;
+      }
+
+      if (nextIndex === -1) return;
+      event.preventDefault();
+      const targetKey = tabs[nextIndex].dataset.service;
+      if (targetKey) {
+        activateService(targetKey, { focus: true, scrollToTop: true });
+      }
+    });
+  }
+
+  servicesMain.querySelectorAll("[data-quote-service]").forEach((cta) => {
+    cta.addEventListener("click", (event) => {
+      const service = cta.dataset.quoteService;
+      const targetSection = document.getElementById("contacto");
+      if (!service || !targetSection) return;
+
+      event.preventDefault();
+      document.dispatchEvent(
+        new CustomEvent("valcoa:prefill-service", { detail: { service } }),
+      );
+      targetSection.scrollIntoView({
+        behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+      });
+      document.getElementById("contact-name")?.focus({ preventScroll: true });
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const focusParam = params.get("focus");
+  if (focusParam) {
+    if (focusParam === "validation" || focusParam === "design") {
+      activateService(focusParam);
+    }
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.hash,
+    );
+  }
+
+  requestAnimationFrame(() => servicesMain.classList.add("is-visible"));
+}
+
+initServicesPage();

@@ -31,10 +31,10 @@
       <div class="logo">
         <a href="../../" aria-label="Ir al inicio de Valcoa+">
           <img
-            src="../../img/header_valcoa_plus.png"
-            alt="Valcoa+ — La evolución en integridad de sistemas"
-            width="1080"
-            height="357"
+            src="../../img/logo_header.png"
+            alt="Valcoa+"
+            width="1023"
+            height="313"
           />
         </a>
       </div>
@@ -145,8 +145,8 @@
                 <span class="intent-body">
                   <span class="intent-title">Cotizar un servicio</span>
                   <span class="intent-desc">
-                    Diseño de sistemas, validación, auditorías o diagnóstico
-                    inicial.
+                    Diseño de sistemas y software, validación (CSV), auditorías
+                    o diagnóstico inicial.
                   </span>
                 </span>
               </button>
@@ -215,8 +215,9 @@
             <div class="help-form-head">
               <h2 id="hc-form-heading">Cotizar un servicio</h2>
               <p id="hc-form-sub">
-                Cuéntanos el alcance y sector de tu operación para preparar una
-                orientación clara.
+                Elige el alcance que necesitas o cuéntanos tu contexto. En menos
+                de 24 horas hábiles recibirás una orientación técnica clara y
+                una propuesta proporcional al riesgo de tu operación.
               </p>
             </div>
 
@@ -243,7 +244,7 @@
                     id="hc-name"
                     name="name"
                     autocomplete="name"
-                    placeholder="Ej. Carolina Mendoza"
+                    placeholder="Tu nombre y apellido"
                     aria-describedby="error-hc-name"
                     required
                   />
@@ -256,7 +257,7 @@
 
                 <div class="contact-field">
                   <label for="hc-email"
-                    >Correo electrónico
+                    ><span id="hc-email-label">Correo corporativo</span>
                     <span class="required-mark" aria-hidden="true">*</span></label
                   >
                   <input
@@ -264,7 +265,7 @@
                     id="hc-email"
                     name="email"
                     autocomplete="email"
-                    placeholder="nombre@organizacion.com"
+                    placeholder="nombre@empresa.com"
                     aria-describedby="error-hc-email"
                     required
                   />
@@ -279,7 +280,7 @@
               <div class="contact-form-row">
                 <div class="contact-field hc-org-field" id="hc-field-org">
                   <label for="hc-org"
-                    >Organización / Entidad
+                    ><span id="hc-org-label">Organización / Laboratorio</span>
                     <span class="required-mark" aria-hidden="true">*</span></label
                   >
                   <input
@@ -287,7 +288,7 @@
                     id="hc-org"
                     name="organization"
                     autocomplete="organization"
-                    placeholder="Nombre de tu empresa o entidad"
+                    placeholder="Nombre de tu empresa"
                     aria-describedby="error-hc-org"
                     required
                   />
@@ -357,7 +358,7 @@
 
               <div class="contact-field" id="hc-field-service">
                 <label for="hc-service"
-                  >Servicio de interés
+                  >Servicio o alcance a cotizar
                   <span class="required-mark" aria-hidden="true">*</span></label
                 >
                 <select
@@ -366,19 +367,49 @@
                   aria-describedby="error-hc-service"
                   required
                 >
-                  <option value="">Seleccionar servicio</option>
-                  <option value="Diseño de sistema computarizado">
-                    Diseño de sistema computarizado
-                  </option>
-                  <option value="Validación de sistemas computarizados (CSV)">
-                    Validación de sistemas computarizados (CSV)
-                  </option>
-                  <option value="Auditoría o remediación regulatoria">
-                    Auditoría o remediación regulatoria
-                  </option>
-                  <option value="Diagnóstico inicial">
-                    Diagnóstico inicial
-                  </option>
+                  <option value="">Seleccionar servicio o alcance</option>
+                  <optgroup label="Diseño de Sistemas">
+                    <option value="Diseño de hojas de cálculo avanzadas">
+                      Diseño de hojas de cálculo avanzadas
+                    </option>
+                    <option
+                      value="Diseño y arquitectura de plataformas (LIMS, QMS, ERP)"
+                    >
+                      Diseño y arquitectura de plataformas (LIMS, QMS, ERP y a
+                      la medida)
+                    </option>
+                    <option value="Especificaciones URS y diseño ALCOA+">
+                      Especificaciones URS e integridad ALCOA+
+                    </option>
+                    <option
+                      value="Diseño de sistema computarizado (alcance integral)"
+                    >
+                      Diseño de Sistemas (alcance integral)
+                    </option>
+                  </optgroup>
+                  <optgroup label="Validación y Auditoría">
+                    <option value="Validación de hojas de cálculo críticas">
+                      Validación de hojas de cálculo críticas
+                    </option>
+                    <option
+                      value="Validación de sistemas computarizados (CSV)"
+                    >
+                      Validación de sistemas computarizados (CSV)
+                    </option>
+                    <option
+                      value="Auditoría técnica y remediación de sistemas"
+                    >
+                      Auditorías técnicas y cierre de brechas
+                    </option>
+                    <option value="Validación y auditoría (alcance integral)">
+                      Validación y Auditoría (alcance integral)
+                    </option>
+                  </optgroup>
+                  <optgroup label="Orientación">
+                    <option value="Diagnóstico inicial / Necesito recomendación">
+                      Diagnóstico inicial / Necesito recomendación
+                    </option>
+                  </optgroup>
                 </select>
                 <span
                   class="contact-field-error"
@@ -409,14 +440,16 @@
 
               <div class="contact-field">
                 <label for="hc-message"
-                  ><span id="hc-message-label">Detalle de tu solicitud</span>
+                  ><span id="hc-message-label"
+                    >Cuéntanos sobre tu sistema o proyecto</span
+                  >
                   <span class="required-mark" aria-hidden="true">*</span></label
                 >
                 <textarea
                   id="hc-message"
                   name="message"
                   rows="4"
-                  placeholder="Indica el alcance, sistema o requerimiento que deseas cotizar..."
+                  placeholder="Indica cantidad aproximada de hojas o plataformas, etapa actual y si tienes alguna auditoría próxima..."
                   aria-describedby="error-hc-message"
                   required
                 ></textarea>
@@ -473,7 +506,7 @@
                     id="hc-submit"
                     disabled
                   >
-                    Enviar cotización <span aria-hidden="true">&rarr;</span>
+                    Solicitar cotización <span aria-hidden="true">&rarr;</span>
                   </button>
                   <button
                     type="button"
